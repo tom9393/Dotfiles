@@ -31,6 +31,7 @@ hl.monitor({
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local menu        = "hyprlauncher"
+local browser     = "brave"
 
 
 -------------------
@@ -224,7 +225,8 @@ hl.config({
 
         follow_mouse = 1,
 
-        sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity = 0.50, -- -1.0 - 1.0, 0 means no modification.
+        force_no_accel = 1,
 
         touchpad = {
             natural_scroll = false,
@@ -242,7 +244,7 @@ hl.gesture({
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
     name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+    sensitivity = 0,
 })
 
 
@@ -256,6 +258,12 @@ local secondMod = "SUPER" -- Sets "Windows" key as secondary modifier
 hl.bind(secondMod .. " + V", hl.dsp.exec_cmd("/home/tom/Dotfiles/scripts/shell/dpmstoggle"))
 hl.bind(secondMod .. " + H", hl.dsp.exec_cmd("/home/tom/Dotfiles/scripts/shell/wf-c510"))
 hl.bind("Print", hl.dsp.exec_cmd('geometry=$(slurp) && grim -g "$geometry"'))
+
+hl.bind(secondMod .. " + A", hl.dsp.exec_cmd(fileManager))
+hl.bind(secondMod .. " + S", hl.dsp.exec_cmd(browser))
+hl.bind(secondMod .. " + D", hl.dsp.exec_cmd(terminal))
+
+hl.bind(secondMod .. " + X", hl.dsp.exec_cmd(menu))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
